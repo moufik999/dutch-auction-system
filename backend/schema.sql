@@ -1,0 +1,18 @@
+CREATE DATABASE IF NOT EXISTS auction_db;
+USE auction_db;
+CREATE TABLE IF NOT EXISTS products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  base_price INT NOT NULL,
+  status VARCHAR(20) DEFAULT 'draft',
+  created_at TIMESTAMP NULL
+);
+CREATE TABLE IF NOT EXISTS orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  customer_name VARCHAR(255) NOT NULL,
+  product_name VARCHAR(255) NOT NULL,
+  original_price INT NOT NULL,
+  bought_price INT NOT NULL,
+  saved_amount INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
